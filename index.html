@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Responsive design for mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script type="module" src="../../dist/main.js"></script>
+          <link rel="stylesheet" href="style.css">
+
+    <title>REST Countries Explorer</title>
+
+</head>
+
+<body data-theme="light">
+
+    <!-- Header -->
+    <header class="header">
+
+        <h1>Where in the world?</h1>
+
+        <!-- Theme selector -->
+        <div class="theme-container">
+            <select id="themeSelect" aria-label="Select theme">
+                <option value="light">☀ Light Mode</option>
+                <option value="dark">☾ Dark Mode</option>
+                <option value="holiday">🎄 Holiday Mode</option>
+            </select>
+        </div>
+
+    </header>
+
+    <!-- Main content -->
+    <main class="main-container">
+
+        <!-- Holiday banner -->
+        <div class="holiday-banner">
+            ❄ Happy Holidays! ❄
+        </div>
+
+        <!-- Search and filter section -->
+        <section class="controls">
+
+            <!-- Search bar -->
+            <div class="search-container">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search for a country..."
+                    aria-label="Search for a country"
+                >
+            </div>
+
+            <!-- Filter by region -->
+            <select id="regionFilter" aria-label="Filter by region">
+                <option value="">Filter by Region</option>
+                <option value="Africa">Africa</option>
+                <option value="Americas">Americas</option>
+                <option value="Asia">Asia</option>
+                <option value="Europe">Europe</option>
+                <option value="Oceania">Oceania</option>
+                <option value="Antarctic">Antarctic</option>
+            </select>
+
+        </section>
+
+        <!-- Loading and error messages -->
+        <p id="message" role="status"></p>
+
+        <!-- Country cards -->
+        <!-- Data will be populated dynamically using TypeScript -->
+        <section id="countryContainer" class="country-grid">
+        </section>
+
+    </main>
+
+
+  
+
+</body>
+
+</html>

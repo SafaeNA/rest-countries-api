@@ -2,31 +2,21 @@
 //This is a function to fetch country data and handle errors using try/catch.
 
 import * as handleError from "../utils/errorHandler.js";
+import * as country from "../models/Country.js";
 
-const url = "https://api.restcountries.com/countries/v5/names.common/Canada?pretty=1";
-const apiToken = "rc_live_e03e90d3742d41f4ae428dc9e8ea572a"
+const url = "https://api.restcountries.com/countries/v5?limit=100";
+const apiToken = "rc_live_e03e90d3742d41f4ae428dc9e8ea572a";
 
-
-export interface CountryData {
-  names : string;
-  population: number;
-  region: string;
-  capital: string;
-  flag: string;
-}
-
-export async function fetchCountries(): Promise<CountryData[]>{
+export async function fetchCountries(): Promise<country.CountryData[]> {
   try {
     // Send the API request and handle network failures
-   const response = await fetch(url, {
-  method: "GET",
-  headers: {
-    Authorization: `Bearer ${apiToken}`,
-    Accept: "application/json"
-  }
-}).catch(() => {
-
-        
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        Accept: "application/json",
+      },
+    }).catch(() => {
       throw new handleError.NetworkError(
         "Unable to connect to the server. Please check your internet connection.",
       );
@@ -46,39 +36,32 @@ export async function fetchCountries(): Promise<CountryData[]>{
 
     // // Create and return a new array
     return countries.map((country: any) => {
-        
       const name = country.names.common;
       const population = country.population;
       const region = country.region;
       const capital = country.capitals[0].name;
-      const flag = country.flag.url_png
+      const flag = country.flag.url_png;
 
-      console.log("1****************************************")
-      console.log("Country name?: ", name);
-      console.log("population?: ", population);
-      console.log("region?: ", region);
-      console.log("capital?: ", capital);
-      console.log("flag?: ", flag);
+      console.log("****************************************");
 
+      console.log("Country name: ", name);
+      console.log("population: ", population);
+      console.log("region: ", region);
+      console.log("capital: ", capital);
+      console.log("flag: ", flag);
+
+      console.log("****************************************");
       return {
         name: name,
         population: population,
         region: region,
         capital: capital,
-        flag: flag
-      
+        flag: flag,
       };
-
-
     });
-    console.log("am I returning anything?")
-
-    
   } catch (error) {
     throw error;
   }
 }
 
-fetchCountries()
-
-
+fetchCountries();
