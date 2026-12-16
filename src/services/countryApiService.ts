@@ -39,7 +39,7 @@ export async function fetchCountries(): Promise<country.CountryData[]> {
       const name = country.names.common;
       const population = country.population;
       const region = country.region;
-      const capital = country.capitals[0].name;
+      const capital = country.capitals?.[0]?.name;
       const flag = country.flag.url_png;
 
       console.log("****************************************");
@@ -64,4 +64,3 @@ export async function fetchCountries(): Promise<country.CountryData[]> {
   }
 }
 
-fetchCountries();

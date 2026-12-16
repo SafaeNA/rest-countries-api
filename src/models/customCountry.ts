@@ -1,6 +1,6 @@
 import type { CountryData } from "./Country.js";
 
-const perScholas: CountryData = {
+export const perScholas: CountryData = {
     name: "PerScholas",
     population: 34,
     region: "Americas",
