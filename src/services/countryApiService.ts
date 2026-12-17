@@ -63,4 +63,4 @@ export async function fetchCountries(): Promise<country.CountryData[]> {
     throw error;
   }
 }
-
+//fetchCountries()
