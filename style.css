@@ -33,7 +33,7 @@ body[data-theme="dark"] {
 ===================================== */
 
 body[data-theme="holiday"] {
-  --background: #f7f3e9;
+  --background: #1d1b1b;
   --surface: #ffffff;
   --text: #16543a;
   --placeholder: #777777;
@@ -50,6 +50,26 @@ body[data-theme="holiday"] .header {
 
 body[data-theme="holiday"] .holiday-banner {
   display: block;
+}
+
+/* Display banner only in PerScholas Mode */
+body[data-theme="perscholas"] .perscholas-banner {
+    display: block;
+    background-color: #dcd664;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* PerScholas background */
+body[data-theme="perscholas"] {
+    background-image: url("./assets/perscholas_flag.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 /* =====================================
@@ -132,6 +152,20 @@ select {
   border-radius: 6px;
   text-align: center;
   font-weight: bold;
+}
+
+/* =====================================
+   7.2 PerScholas BANNER
+===================================== */
+
+/* Hide PerScholas banner in all modes by default */
+.perscholas-banner {
+    display: none;
+}
+
+/* Show PerScholas banner only in PerScholas Mode */
+body[data-theme="perscholas"] .perscholas-banner {
+    display: block;
 }
 
 /* =====================================

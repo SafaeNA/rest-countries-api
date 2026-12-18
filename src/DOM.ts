@@ -113,4 +113,21 @@ export function initializeEventListeners(countries: CountryData[]): void {
 
   // Trigger filtering whenever the user selects a region
   regionFilter.addEventListener("change", updateCountries);
+
+// ========================================
+//  Color theme
+// ========================================
+  // Select the theme dropdown
+const themeSelect = document.getElementById("themeSelect") as HTMLSelectElement;
+
+// Listen for theme changes
+themeSelect.addEventListener("change", () => {
+
+    // Get the selected theme
+    const selectedTheme = themeSelect.value;
+
+    // Update the body's data-theme attribute
+    document.body.setAttribute("data-theme", selectedTheme);
+
+});
 }
