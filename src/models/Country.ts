@@ -4,4 +4,13 @@ export interface CountryData {
   region: string;
   capital: string;
   flag: string;
+
+
+    // Additional properties for the country details page
+    code: string;
+    subregion: string;
+    area: number;
+    currencies: string[];
+    languages: string[];
+    borders: string[];
 }

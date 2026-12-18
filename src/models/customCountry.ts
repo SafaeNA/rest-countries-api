@@ -1,9 +1,17 @@
 import type { CountryData } from "./Country.js";
 
 export const perScholas: CountryData = {
-    name: "PerScholas",
-    population: 34,
-    region: "Americas",
-    capital: "Paul, Bryan, Mrs. P",
-    flag: "./assets/perscholas-flag.png"
+  name: "PerScholas",
+  population: 34,
+  region: "Americas",
+  capital: "Paul, Bryan, Mrs. P",
+  flag: "./assets/perscholas-flag.png",
+
+  // Additional properties for the country details page
+  code: "PS",
+  subregion: "Silicon Valley of Broken Code",
+  area: 404,
+  currencies: ["GitCoins", "Kudos", "StackOverflow Points"],
+  languages: ["JavaScript", "TypeScript", "Broken English", "Console.log"],
+  borders: ["Stack Overflow", "GitHub", "ChatGPT", "Unemployment"],
 };

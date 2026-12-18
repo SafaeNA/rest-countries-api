@@ -22,6 +22,6 @@ export function filterCountriesByRegion(
   }
   // Filter countries based on the selected region
   return countries.filter((country) =>
-    country.name.toLowerCase().includes(selectedRegion.toLowerCase().trim()),
+    country.region.toLowerCase().includes(selectedRegion.toLowerCase().trim()),
   );
 }

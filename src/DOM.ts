@@ -78,6 +78,7 @@ export function initializeEventListeners(countries: CountryData[]): void {
 
     // Get the selected region
     const selectedRegion = regionFilter.value;
+    console.log("selectedRegion:"  , selectedRegion)
 
     // Search countries by name
     const searchResults = countriesFilter.searchCountryByName(
