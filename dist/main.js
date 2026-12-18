@@ -1,3 +1,4 @@
+console.log("whyyyyyyy pleaaaaaaaaaase work");
 import { fetchCountries } from "./services/countryApiService.js";
 import { perScholas } from "./models/customCountry.js";
 import * as DOM from "./DOM.js";
