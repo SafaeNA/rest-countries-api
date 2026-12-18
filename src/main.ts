@@ -1,6 +1,5 @@
 import { fetchCountries } from "./services/countryApiService.js";
 import { perScholas } from "./models/customCountry.js";
-import * as countriesFilter from "./utils/search-and-filter.js";
 import * as DOM from "./DOM.js";
 
 async function main(): Promise<void> {
