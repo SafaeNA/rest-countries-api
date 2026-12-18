@@ -5,9 +5,13 @@ import * as countriesFilter from "./utils/search-and-filter.js";
 // 1. SELECT DOM ELEMENTS
 // ========================================
 
-const countryContainer = document.getElementById("countryContainer") as HTMLDivElement;
+const countryContainer = document.getElementById(
+  "countryContainer",
+) as HTMLDivElement;
 const searchInput = document.getElementById("searchInput") as HTMLInputElement;
-const regionFilter = document.getElementById("regionFilter") as HTMLSelectElement;
+const regionFilter = document.getElementById(
+  "regionFilter",
+) as HTMLSelectElement;
 
 // ========================================
 // 2. DISPLAY COUNTRIES
@@ -33,7 +37,14 @@ export function displayCountries(countries: CountryData[]): void {
 
     // Create the country flag
     const flag = document.createElement("img");
-    flag.src = country.flag;
+
+    // Display a default image if the flag is empty
+    if (country.flag === "") {
+      flag.src = "./assets/undefined_flag.png";
+    } else {
+      flag.src = country.flag;
+    }
+
     flag.alt = `${country.name} flag`;
 
     // Create the country information container
@@ -60,6 +71,7 @@ export function displayCountries(countries: CountryData[]): void {
     info.append(name, population, region, capital);
 
     // Add the flag and information to the card
+
     card.append(flag, info);
 
     // Add the card to the main container
@@ -78,7 +90,7 @@ export function initializeEventListeners(countries: CountryData[]): void {
 
     // Get the selected region
     const selectedRegion = regionFilter.value;
-    console.log("selectedRegion:"  , selectedRegion)
+    console.log("selectedRegion:", selectedRegion);
 
     // Search countries by name
     const searchResults = countriesFilter.searchCountryByName(

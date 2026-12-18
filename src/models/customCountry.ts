@@ -5,7 +5,7 @@ export const perScholas: CountryData = {
   population: 34,
   region: "Americas",
   capital: "Paul, Bryan, Mrs. P",
-  flag: "./assets/perscholas-flag.png",
+  flag: "./assets/perscholas_flag.png",
 
   // Additional properties for the country details page
   code: "PS",
