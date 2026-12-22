@@ -6,7 +6,7 @@ export interface CountryData {
     flag: string;
     code: string;
     subregion: string;
-    area: number;
+    area: number | string;
     currencies: string[];
     languages: string[];
     borders: string[];

@@ -1,6 +1,3 @@
-//API request using async/await and Promises.
-//This is a function to fetch country data and handle errors using try/catch.
-
 import * as handleError from "../utils/errorHandler.js";
 import * as country from "../models/Country.js";
 
@@ -28,39 +25,62 @@ export async function fetchCountries(): Promise<country.CountryData[]> {
         `API request failed. Status code: ${response.status}`,
       );
     }
-    // Wait for the response to be converted to JSON
+
+    // Convert the response to JSON
     const data = await response.json();
 
     // Access the countries array
     const countries = data.data.objects;
 
-    // // Create and return a new array
+    // Create and return a new array
     return countries.map((country: any) => {
+      // Basic country information
       const name = country.names.common;
       const population = country.population;
       const region = country.region;
-      const capital = country.capitals?.[0]?.name;
-      const flag = country.flag.url_png;
+      const capital = country.capitals?.[0]?.name || "N/A";
+      const flag = country.flag?.url_png || "";
 
-      console.log("****************************************");
+      // Additional country details
+      const code = country.codes?.alpha_3 || "";
+      const subregion = country.subregion || "N/A";
+      const area = country.area ?? 0;
 
-      console.log("Country name: ", name);
-      console.log("population: ", population);
-      console.log("region: ", region);
-      console.log("capital: ", capital);
-      console.log("flag: ", flag);
+      // Retrieve currency names
+      const currencies = Object.values(
+        country.currencies || {},
+      )
+        .map((currency: any) => currency.name)
+        .filter(Boolean);
 
-      console.log("****************************************");
+      // Retrieve language names
+      const languages = Object.values(
+        country.languages || {},
+      )
+        .map((language: any) =>
+          typeof language === "string" ? language : language.name,
+        )
+        .filter(Boolean);
+
+      // Retrieve border country codes
+      const borders = country.borders || [];
+
+      // Return country information
       return {
         name: name,
         population: population,
         region: region,
         capital: capital,
         flag: flag,
+        code: code,
+        subregion: subregion,
+        area: area,
+        currencies: currencies,
+        languages: languages,
+        borders: borders,
       };
     });
   } catch (error) {
     throw error;
   }
 }
-//fetchCountries()

@@ -9,7 +9,7 @@ export interface CountryData {
     // Additional properties for the country details page
     code: string;
     subregion: string;
-    area: number;
+    area: number| string;
     currencies: string[];
     languages: string[];
     borders: string[];

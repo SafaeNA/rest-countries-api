@@ -1,100 +1,226 @@
-# Frontend Mentor - REST Countries API with color theme switcher
 
-![Design preview for the REST Countries API with color theme switcher coding challenge](./design/desktop-preview.jpg)
+# 🌍 REST Countries Explorer – Multi-Theme Edition
 
-## Welcome! 👋
+## 📖 Project Overview
 
-Thanks for checking out this front-end coding challenge.
+This project is part of my cumulative assessment for the AI-Native Software Engineering program at Per Scholas.
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+I chose the REST Countries API with Color Theme Switcher challenge from Frontend Mentor. The goal of this project is to build an interactive and responsive web application that allows users to explore countries around the world using real-time data retrieved from the REST Countries API.
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+In addition to the original project requirements, I added custom themes and creative features to make the application more engaging and personalized.
 
-## The challenge
+## 🔗 Project Links
 
-Your challenge is to integrate with the [REST Countries API](https://restcountries.com) to pull country data and display it like in the designs.
+- GitHub Repository: <https://github.com/SafaeNA/rest-countries-api.git>
+- Live Demo: <https://safaena.github.io/rest-countries-api/>
+- Frontend Mentor: <https://www.frontendmentor.io/>
+- REST Countries API: <https://api.restcountries.com/countries/v5>
 
-You can use any JavaScript framework/library on the front-end such as [React](https://reactjs.org) or [Vue](https://vuejs.org). You also have complete control over which packages you use to do things like make HTTP requests or style your project.
+## ✨ Features
 
-Your users should be able to:
+### Core Features
 
-- See all countries from the API on the homepage
-- Search for a country using an `input` field
-- Filter countries by region
-- Click on a country to see more detailed information on a separate page
-- Click through to the border countries on the detail page
-- Toggle the color scheme between light and dark mode *(optional)*
+- Fetch and display country data dynamically from the REST Countries API.
+- Search for countries by name.
+- Filter countries by geographical region.
+- Display country flags, population, region, and capital.
+- View additional country information on a details page.
+- Navigate between neighboring countries using border country links.
+- Responsive layout for desktop, tablet, and mobile devices.
+- Interactive hover and focus states.
+- API and network error handling.
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+### 🎨 Custom Color Themes
 
-**⚠️ NOTE ⚠️: Sometimes the REST Countries API can go down. We've added a `data.json` file with all the country data if you prefer to use that instead. However, please be aware that the data in the JSON file might not be up-to-date.**
+Beyond the original light and dark mode requirements, I implemented four different themes:
 
-## Where to find everything
+| Theme | Description |
+|-------|-------------|
+| ☀️ Light Mode | A clean and bright interface. |
+| 🌙 Dark Mode | A darker interface for comfortable browsing. |
+| ❄️ Holiday Mode | A festive theme celebrating the holiday season. |
+| 🚀 Per Scholas Mode | A personalized theme celebrating our cohort and engineering journey. |
 
-Your task is to build out the project to the designs inside the `/design` folder. 
+### 💙 Creative Features
 
-In this challenge, you will find mobile and desktop designs in light and dark mode color schemes for both pages.
+To make the project more personal and fun, I added a fictional country called **PerScholas** to the country collection.
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+Its fictional neighboring countries include:
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+- 😴 Sleep Deprivation Island
+- 🐛 Bugistan
+- 💻 Debugland
 
-There are no assets for this challenge, as the country flags will be pulled from the [REST Countries API](https://restcountries.com) and you can use an icon font library for the icons.
+I also included a motivational banner in the Per Scholas theme:
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+> We came. We coded. We debugged. We survived!
+> Be proud of how far we've come, 2026-rtt-50 Engineers! 💙
 
-## Building your project
+## 🛠️ Technologies Used
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- HTML5
+- CSS3
+- TypeScript
+- REST Countries API
+- Fetch API
+- Async/Await
+- DOM Manipulation
+- Git and GitHub
+- GitHub Pages
+- Visual Studio Code
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+## 📂 Project Structure
 
-## Deploying your project
+```text
+rest-countries-project/
+│
+├── index.html
+├── style.css
+├── src/
+│   ├── models/
+│   │   └── Country.ts
+│   ├── services/
+│   │   └── countryApiService.ts
+│   ├── utils/
+│   │   ├── search-and-filter.ts
+│   │   └── errorHandler.ts
+│   ├── DOM.ts
+│   └── main.ts
+│
+├── dist/
+├── tsconfig.json
+├── README.md
+└── REFLECTION.md
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+## 🧩 Application Architecture
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+The application follows a modular approach by separating responsibilities into different files.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+- **Country Model:** Defines the structure of country data using TypeScript interfaces.
+- **API Service:** Handles HTTP requests and retrieves country data.
+- **Search and Filter:** Implements country search and region filtering.
+- **DOM:** Handles user interactions and dynamically updates the interface.
+- **Error Handler:** Manages API and network errors.
+- **Main:** Serves as the application's entry point.
 
-## Create a custom `README.md`
+This structure improves code readability, maintainability, and reusability.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+## ⚙️ Installation and Setup
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### 1. Clone the repository
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+```bash
+git clone <repository-url>
+```
 
-## Submitting your solution
+### 2. Navigate to the project directory
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+```bash
+cd <project-folder>
+```
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### 3. Install TypeScript
 
-## Sharing your solution
+```bash
+npm install
+```
 
-There are multiple places you can share your solution:
+If TypeScript is not included in the project dependencies:
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+```bash
+npm install --save-dev typescript
+```
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+### 4. Compile TypeScript
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+```bash
+npx tsc
+```
 
-## Got feedback for us?
+### 5. Run the application
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+Open `index.html` using the Live Server extension in Visual Studio Code.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+If API authentication is required, configure your API credentials before running the application. Do not commit private API keys to GitHub.
 
-**Have fun building!** 🚀
+## ♿ Accessibility and Responsive Design
+
+The application is designed with usability and accessibility in mind.
+
+Areas of focus include:
+
+- Responsive layouts across different screen sizes.
+- Readable typography.
+- Clear navigation.
+- Hover and focus states.
+- Alternative text for country flag images.
+- Color contrast across different themes.
+
+## 🚧 Challenges and Solutions
+
+### 1. GitHub Pages Deployment
+
+One of my biggest challenges was deploying the TypeScript application to GitHub Pages.
+
+The application worked locally but encountered issues in the deployed environment. I learned that browsers require compiled JavaScript rather than TypeScript files and that the compiled files must be available in the deployed project.
+
+This experience helped me better understand the differences between local development and production environments.
+
+### 2. API Limitations
+
+I wanted to add a fictional PerScholas country to the application. However, the API did not support creating new country records through a POST request.
+
+To overcome this limitation, I created a custom country object and added it to the local country array using the `push()` method.
+
+This allowed me to implement my creative feature without modifying the external API.
+
+### 3. Theme Management
+
+Managing multiple themes required careful organization of CSS styles and DOM interactions to ensure that theme-specific elements were displayed only when the corresponding theme was selected.
+
+## 📚 What I Learned
+
+Throughout this project, I strengthened my understanding of:
+
+- TypeScript interfaces and type safety.
+- Asynchronous programming using async/await.
+- REST API integration.
+- JSON data manipulation.
+- DOM manipulation and event handling.
+- Search and filtering using array methods.
+- Error handling.
+- Separation of concerns.
+- Responsive web design.
+- GitHub Pages deployment.
+- Debugging and collaborative problem-solving.
+
+## 🔮 Future Improvements
+
+- Improve API credential management.
+- Automate the build and deployment process using GitHub Actions.
+- **Filter by Language:** Allow users to discover countries that share the same language, regardless of their geographical region.
+- **Cultural Highlights:** Display what each country is best known for, such as traditional food, famous landmarks, cultural traditions, and historical achievements.
+- **Music Integration:** Allow users to listen to popular or traditional music from each country when exploring its details.
+- **Fun Facts:** Display interesting and surprising facts about each country to make the experience more educational and engaging.
+
+## 📝 Reflection
+
+My development process, challenges, solutions, and lessons learned are documented in the [Reflection Document](./REFLECTION.md).
+
+## 🙏 Acknowledgments
+
+- Frontend Mentor for providing the original challenge.
+- REST Countries API for providing country data.
+- Paul and Bryan, my Per Scholas instructors, for their guidance and continuous support.
+- My fellow 2026-rtt-50 engineers for their collaboration, encouragement, and late-night debugging sessions.
+
+## 👩‍💻 Author
+
+**Safae Azzouzi**
+
+Software Test Automation Engineer | AI-Native Software Engineering Learner
+
+---
+
+🚀 We came. We coded. We debugged. We survived!

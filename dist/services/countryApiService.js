@@ -1,5 +1,3 @@
-//API request using async/await and Promises.
-//This is a function to fetch country data and handle errors using try/catch.
 import * as handleError from "../utils/errorHandler.js";
 import * as country from "../models/Country.js";
 const url = "https://api.restcountries.com/countries/v5?limit=100";
@@ -20,30 +18,45 @@ export async function fetchCountries() {
         if (!response.ok) {
             throw new handleError.APIError(`API request failed. Status code: ${response.status}`);
         }
-        // Wait for the response to be converted to JSON
+        // Convert the response to JSON
         const data = await response.json();
         // Access the countries array
         const countries = data.data.objects;
-        // // Create and return a new array
+        // Create and return a new array
         return countries.map((country) => {
+            // Basic country information
             const name = country.names.common;
             const population = country.population;
             const region = country.region;
-            const capital = country.capitals?.[0]?.name;
-            const flag = country.flag.url_png;
-            console.log("****************************************");
-            console.log("Country name: ", name);
-            console.log("population: ", population);
-            console.log("region: ", region);
-            console.log("capital: ", capital);
-            console.log("flag: ", flag);
-            console.log("****************************************");
+            const capital = country.capitals?.[0]?.name || "N/A";
+            const flag = country.flag?.url_png || "";
+            // Additional country details
+            const code = country.codes?.alpha_3 || "";
+            const subregion = country.subregion || "N/A";
+            const area = country.area ?? 0;
+            // Retrieve currency names
+            const currencies = Object.values(country.currencies || {})
+                .map((currency) => currency.name)
+                .filter(Boolean);
+            // Retrieve language names
+            const languages = Object.values(country.languages || {})
+                .map((language) => typeof language === "string" ? language : language.name)
+                .filter(Boolean);
+            // Retrieve border country codes
+            const borders = country.borders || [];
+            // Return country information
             return {
                 name: name,
                 population: population,
                 region: region,
                 capital: capital,
                 flag: flag,
+                code: code,
+                subregion: subregion,
+                area: area,
+                currencies: currencies,
+                languages: languages,
+                borders: borders,
             };
         });
     }
@@ -51,5 +64,4 @@ export async function fetchCountries() {
         throw error;
     }
 }
-//fetchCountries()
 //# sourceMappingURL=countryApiService.js.map
