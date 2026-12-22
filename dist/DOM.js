@@ -1,6 +1,6 @@
 import * as countriesFilter from "./utils/search-and-filter.js";
 // ========================================
-// 1. SELECT DOM ELEMENTS
+// SELECT DOM ELEMENTS
 // ========================================
 const countryContainer = document.getElementById("countryContainer");
 const searchInput = document.getElementById("searchInput");
@@ -13,7 +13,7 @@ const backButton = document.getElementById("backButton");
 // Store all countries for border country navigation
 let allCountries = [];
 // ========================================
-// 2. DISPLAY COUNTRIES
+// DISPLAY COUNTRIES
 // ========================================
 export function displayCountries(countries) {
     countryContainer.innerHTML = "";
@@ -56,10 +56,7 @@ export function displayCountries(countries) {
     });
 }
 // ========================================
-// 3. DISPLAY COUNTRY DETAILS
-// ========================================
-// ========================================
-// 3. DISPLAY COUNTRY DETAILS
+// DISPLAY COUNTRY DETAILS
 // ========================================
 function displayCountryDetails(country) {
     // Hide homepage and display details view
@@ -80,8 +77,7 @@ function displayCountryDetails(country) {
     name.textContent = country.name;
     // Create the population
     const population = document.createElement("p");
-    population.textContent =
-        `Population: ${country.population.toLocaleString()}`;
+    population.textContent = `Population: ${country.population.toLocaleString()}`;
     // Create the region
     const region = document.createElement("p");
     region.textContent = `Region: ${country.region}`;
@@ -96,12 +92,10 @@ function displayCountryDetails(country) {
     area.textContent = `Area: ${country.area.toLocaleString()} km²`;
     // Create the currencies
     const currencies = document.createElement("p");
-    currencies.textContent =
-        `Currencies: ${country.currencies.join(", ") || "N/A"}`;
+    currencies.textContent = `Currencies: ${country.currencies.join(", ") || "N/A"}`;
     // Create the languages
     const languages = document.createElement("p");
-    languages.textContent =
-        `Languages: ${country.languages.join(", ") || "N/A"}`;
+    languages.textContent = `Languages: ${country.languages.join(", ") || "N/A"}`;
     // Add all country information
     info.append(name, population, region, subregion, capital, area, currencies, languages);
     // Add flag and information to the details container
@@ -136,7 +130,7 @@ function displayCountryDetails(country) {
     window.scrollTo(0, 0);
 }
 // ========================================
-// 4. HANDLE USER INTERACTIONS
+// HANDLE USER INTERACTIONS
 // ========================================
 export function initializeEventListeners(countries) {
     // Save the complete countries array

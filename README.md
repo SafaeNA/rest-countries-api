@@ -206,7 +206,7 @@ Throughout this project, I strengthened my understanding of:
 
 ## 📝 Reflection
 
-My development process, challenges, solutions, and lessons learned are documented in the [Reflection Document](./REFLECTION.md).
+My development process, challenges, solutions, and lessons learned are documented in the [Reflection Document](REFLECTION.md).
 
 ## 🙏 Acknowledgments
 

@@ -47,16 +47,12 @@ export async function fetchCountries(): Promise<country.CountryData[]> {
       const area = country.area ?? 0;
 
       // Retrieve currency names
-      const currencies = Object.values(
-        country.currencies || {},
-      )
+      const currencies = Object.values(country.currencies || {})
         .map((currency: any) => currency.name)
         .filter(Boolean);
 
       // Retrieve language names
-      const languages = Object.values(
-        country.languages || {},
-      )
+      const languages = Object.values(country.languages || {})
         .map((language: any) =>
           typeof language === "string" ? language : language.name,
         )

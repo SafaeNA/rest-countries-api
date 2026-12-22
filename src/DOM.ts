@@ -2,46 +2,24 @@ import type { CountryData } from "./models/Country.js";
 import * as countriesFilter from "./utils/search-and-filter.js";
 
 // ========================================
-// 1. SELECT DOM ELEMENTS
+// SELECT DOM ELEMENTS
 // ========================================
 
-const countryContainer = document.getElementById(
-  "countryContainer",
-) as HTMLDivElement;
+const countryContainer = document.getElementById( "countryContainer") as HTMLDivElement;
+const searchInput = document.getElementById("searchInput") as HTMLInputElement;
+const regionFilter = document.getElementById("regionFilter") as HTMLSelectElement;
+const homeView = document.getElementById("homeView") as HTMLElement;
+const detailsView = document.getElementById("detailsView") as HTMLElement;
+const countryDetails = document.getElementById( "countryDetails") as HTMLDivElement;
+const borderCountries = document.getElementById("borderCountries") as HTMLDivElement;
+const backButton = document.getElementById("backButton") as HTMLButtonElement;
 
-const searchInput = document.getElementById(
-  "searchInput",
-) as HTMLInputElement;
-
-const regionFilter = document.getElementById(
-  "regionFilter",
-) as HTMLSelectElement;
-
-const homeView = document.getElementById(
-  "homeView",
-) as HTMLElement;
-
-const detailsView = document.getElementById(
-  "detailsView",
-) as HTMLElement;
-
-const countryDetails = document.getElementById(
-  "countryDetails",
-) as HTMLDivElement;
-
-const borderCountries = document.getElementById(
-  "borderCountries",
-) as HTMLDivElement;
-
-const backButton = document.getElementById(
-  "backButton",
-) as HTMLButtonElement;
 
 // Store all countries for border country navigation
 let allCountries: CountryData[] = [];
 
 // ========================================
-// 2. DISPLAY COUNTRIES
+// DISPLAY COUNTRIES
 // ========================================
 
 export function displayCountries(countries: CountryData[]): void {
@@ -98,10 +76,7 @@ export function displayCountries(countries: CountryData[]): void {
 }
 
 // ========================================
-// 3. DISPLAY COUNTRY DETAILS
-// ========================================
-// ========================================
-// 3. DISPLAY COUNTRY DETAILS
+// DISPLAY COUNTRY DETAILS
 // ========================================
 
 function displayCountryDetails(country: CountryData): void {
@@ -128,8 +103,7 @@ function displayCountryDetails(country: CountryData): void {
 
   // Create the population
   const population = document.createElement("p");
-  population.textContent =
-    `Population: ${country.population.toLocaleString()}`;
+  population.textContent = `Population: ${country.population.toLocaleString()}`;
 
   // Create the region
   const region = document.createElement("p");
@@ -149,13 +123,11 @@ function displayCountryDetails(country: CountryData): void {
 
   // Create the currencies
   const currencies = document.createElement("p");
-  currencies.textContent =
-    `Currencies: ${country.currencies.join(", ") || "N/A"}`;
+  currencies.textContent = `Currencies: ${country.currencies.join(", ") || "N/A"}`;
 
   // Create the languages
   const languages = document.createElement("p");
-  languages.textContent =
-    `Languages: ${country.languages.join(", ") || "N/A"}`;
+  languages.textContent = `Languages: ${country.languages.join(", ") || "N/A"}`;
 
   // Add all country information
   info.append(
@@ -209,13 +181,10 @@ function displayCountryDetails(country: CountryData): void {
 }
 
 // ========================================
-// 4. HANDLE USER INTERACTIONS
+// HANDLE USER INTERACTIONS
 // ========================================
 
-export function initializeEventListeners(
-  countries: CountryData[],
-): void {
-
+export function initializeEventListeners(countries: CountryData[]): void {
   // Save the complete countries array
   allCountries = countries;
 
